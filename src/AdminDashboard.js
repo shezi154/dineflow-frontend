@@ -15,15 +15,12 @@ export default function AdminDashboard({ user, onLogout }) {
     loadData();
 
     const eventSource = new EventSource('https://dineflow-backend-production.up.railway.app/api/events');
-    eventSource.onmessage = (e) => {
-        const { type, order } = JSON.parse(e.data);
-        if (type === 'NEW_ORDER') {
-            API.get('/orders').then(res => setOrders(res.data.orders));
-        }
-        if (type === 'ORDER_UPDATED') {
-            API.get('/orders').then(res => setOrders(res.data.orders));
-        }
-    };
+   eventSource.onmessage = (e) => {
+    const { type } = JSON.parse(e.data);
+    if (type === 'NEW_ORDER' || type === 'ORDER_UPDATED') {
+        API.get('/orders').then(res => setOrders(res.data.orders));
+    }
+};
     eventSource.onerror = () => eventSource.close();
     return () => eventSource.close();
 }, []);

@@ -1,0 +1,17 @@
+import axios from 'axios';
+
+const API = axios.create({
+    baseURL: 'https://dineflow-backend-production.up.railway.app/api'
+});
+
+const savedToken = sessionStorage.getItem('token');
+if (savedToken) {
+    API.defaults.headers.common['Authorization'] = `Bearer ${savedToken}`;
+}
+
+export const setToken = (token) => {
+    API.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    sessionStorage.setItem('token', token);
+};
+
+export default API;
